@@ -1,0 +1,43 @@
+<div class="tel-summary-expander" data-module="tel-summary-expander">
+  
+  <details class="nhsuk-details nhsuk-expander" @(Model.DisplayOpen ? "open" : null)>
+    <summary class="nhsuk-details__summary">
+      <span class="nhsuk-details__summary-text">
+        @Model.ExpanderTitle
+      </span>
+
+      @if (Model.IsAdmin)
+      {
+        <vc:tag name="Admin" styling="nhsuk-tag--grey tel-summary-expander__admin-tag" />
+      }
+
+      @if (Model.Tags.Count > 0)
+      {
+        <div class="tel-summary-expander__tags">
+          @foreach (var summaryTag in Model.Tags)
+          {
+            <vc:tag name="@summaryTag.Name" styling="@summaryTag.Styling" />
+          }
+        </div>
+      }
+    </summary>
+    <div class="nhsuk-details__text">
+      <vc:summary-list summary-list-item="@Model.SummaryList.SummaryListItem" has-border="true" />
+
+    @if (Model.Buttons.Count > 0)
+      {
+        <div class="tel-summary-expander__actions nhsuk-button-group">
+          @foreach (var btn in Model.Buttons)
+          {
+            <vc:button
+              text="@btn.Text"
+              href="@btn.Link?.Url"
+              styling="@btn.Styling"
+              style="@btn.Style"
+              prevent-double-click="@btn.PreventDoubleClick" />
+          }
+        </div>
+      }
+    </div>
+  </details>
+</div>
